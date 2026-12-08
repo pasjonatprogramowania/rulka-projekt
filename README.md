@@ -113,6 +113,7 @@ scripts/           verify.py, make_examples.py
 
 - FastAPI + Leaflet + WebSocket, cała matematyka w Pythonie: `docs/adr/0001-python-fastapi-leaflet.md`.
 - Silnik DES i reset przez epoki: `docs/adr/0002-des-engine-and-reset.md`.
+- Format JSON/XML, LOS i A*: `docs/adr/0003-scenario-format-and-terrain.md`.
 - Interpretacja `D` jako długości trasy oraz inne założenia: `docs/DOMAIN_SPEC.md` §9.
 - Aplikacja jest lokalna, single-user, bez autoryzacji — nie wystawiać publicznie.
 - Brak uzupełnień amunicji/MPS, ewakuacji i obszarowego ognia pośredniego.

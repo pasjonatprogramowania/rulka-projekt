@@ -38,6 +38,14 @@ def test_los_includes_endpoints() -> None:
     assert not grid.has_los((2, 2), (0, 0))
 
 
+def test_corner_forest_blocks_diagonal_los() -> None:
+    for forest in [(1, 0), (0, 1)]:
+        scenario = grid_scenario(3, 3)
+        scenario.terrain[forest[1] * 3 + forest[0]] = "forest"
+        grid = Grid.from_scenario(scenario)
+        assert not grid.has_los((0, 0), (2, 2))
+
+
 def test_a_star_avoids_water() -> None:
     scenario = grid_scenario(5, 5)
     for y in range(5):

@@ -60,6 +60,14 @@ def test_duplicate_unit_ids_are_rejected() -> None:
         )
 
 
+def test_units_cannot_share_a_cell() -> None:
+    scenario = grid_scenario(6, 6)
+    scenario.units.append(default_unit("u1", "A", "own", "piechota", 2, 2))
+    scenario.units.append(default_unit("u2", "B", "enemy", "piechota", 2, 2))
+    with pytest.raises(ValidationError, match="zajęty"):
+        Scenario.model_validate(scenario.model_dump())
+
+
 def test_weapon_slots_must_cover_all_five_types() -> None:
     unit = default_unit("u1", "A", "own", "piechota", 1, 1)
     broken = unit.model_dump()

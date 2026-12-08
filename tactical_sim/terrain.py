@@ -59,20 +59,41 @@ class Grid:
         return self.in_bounds(x, y) and self.cell(x, y) == "forest"
 
     def los_cells(self, start: Coord, goal: Coord) -> list[Coord]:
-        """Superpokrycie odcinka start–cel (bez zależności od bibliotek zewnętrznych)."""
+        """Superpokrycie odcinka start-cel (DDA; dotknięte narożniki też należą)."""
 
-        x0, y0 = start
-        x1, y1 = goal
-        steps = max(1, int(math.ceil(max(abs(x1 - x0), abs(y1 - y0)) * 8)))
-        cells: dict[Coord, None] = {}
-        for i in range(steps + 1):
-            t = i / steps
-            x = int(math.floor(x0 + (x1 - x0) * t + 0.5))
-            y = int(math.floor(y0 + (y1 - y0) * t + 0.5))
-            cells[(x, y)] = None
-        cells[start] = None
-        cells[goal] = None
-        return list(cells)
+        if start == goal:
+            return [start]
+        x, y = start
+        dx = goal[0] - x
+        dy = goal[1] - y
+        step_x = 1 if dx > 0 else -1
+        step_y = 1 if dy > 0 else -1
+        delta_x = 1.0 / abs(dx) if dx else math.inf
+        delta_y = 1.0 / abs(dy) if dy else math.inf
+        t_max_x = 0.5 * delta_x if dx else math.inf
+        t_max_y = 0.5 * delta_y if dy else math.inf
+        cells: list[Coord] = [start]
+        while (x, y) != goal:
+            if t_max_x < t_max_y:
+                x += step_x
+                t_max_x += delta_x
+            elif t_max_y < t_max_x:
+                y += step_y
+                t_max_y += delta_y
+            else:
+                # Odcinek przechodzi przez narożnik: oba kwadraty styku blokują LOS.
+                x += step_x
+                y += step_y
+                t_max_x += delta_x
+                t_max_y += delta_y
+                for candidate in ((x - step_x, y), (x, y - step_y), (x, y)):
+                    if self.in_bounds(*candidate) and candidate not in cells:
+                        cells.append(candidate)
+                continue
+            cell = (x, y)
+            if cell not in cells:
+                cells.append(cell)
+        return cells
 
     def has_los(self, start: Coord, goal: Coord) -> bool:
         """Las na odcinku blokuje widoczność; woda nie blokuje widoczności."""

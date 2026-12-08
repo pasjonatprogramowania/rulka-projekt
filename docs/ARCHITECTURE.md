@@ -40,6 +40,7 @@ FastAPI (tactical_sim/api.py)
 
 - `docs/adr/0001-python-fastapi-leaflet.md`
 - `docs/adr/0002-des-engine-and-reset.md`
+- `docs/adr/0003-scenario-format-and-terrain.md`
 
 ## Ograniczenia
 

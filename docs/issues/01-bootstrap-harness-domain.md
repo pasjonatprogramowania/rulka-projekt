@@ -22,7 +22,7 @@ Brak (fundament).
 - [x] `uv sync --python 3.12 --extra dev` tworzy środowisko.
 - [x] `uv run python scripts/verify.py --fast` kończy się kodem 0.
 - [x] `DOMAIN_SPEC.md` zawiera wzory, tabelę 5 typów środków walki i jawne założenia.
-- [x] Istnieją dwa ADR-y: stack oraz silnik/reset.
+- [x] Istnieją co najmniej trzy ADR-y: stack, silnik/reset oraz format/teren.
 - [x] `AGENTS.md` zawiera wymóg ADR dla każdej zmiany architektury.
 - [x] Backlog ma ≤ 10 issues.
 

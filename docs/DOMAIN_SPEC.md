@@ -142,9 +142,9 @@ P_z = P_{K|H} * P_hit
 γ_W = 1 / E{T_W},  λ_s = 1 / E{τ_s}
 ```
 
-Implementacja zdarzeniowa używa `λ_s = lambda_s` dla każdego typu środka i skaluje je liczbą posiadanych środków danego typu. Jeśli jednostka wykryła `N` celów, strumień ognia typu `i` ma intensywność `lambda_s(i) * count_i / N` i każde zdarzenie wybiera losowo jeden z wykrytych celów (rozkład równomierny). Daje to równomierny podział intensywności na cele z różnych jednostek przeciwnika. Każdy strzał zużywa 1 jednostkę amunicji danego typu.
+Implementacja zdarzeniowa używa `λ_s = lambda_s` dla każdego typu środka i skaluje je liczbą posiadanych środków danego typu. Jeśli jednostka wykryła `N_i` celów **w zasięgu środka typu i**, strumień ognia tego typu ma intensywność `lambda_s(i) * count_i / N_i` i każde zdarzenie wybiera losowo jeden z celów w tym zasięgu (rozkład równomierny). Daje to równomierny podział intensywności na cele z różnych jednostek przeciwnika. Każdy strzał zużywa 1 jednostkę amunicji danego typu, a zasięg jest sprawdzany dla konkretnego środka, nie dla całej jednostki.
 
-Uproszczenie: `P_z` jest stosowane jako `P_hit * pz` w pojedynczym strzale; nie modelujemy jawnie procesu `λ_N` dla całej walki, tylko strumień zdarzeń ognia zgodny z `λ_s`. Zależność `λ_N` jest udokumentowana i sprawdzana analitycznie w testach formuł.
+Uproszczenie: `P_z` jest stosowane jako `P_hit * pz` w pojedynczym strzale; nie modelujemy jawnie procesu `λ_N` dla całej walki, tylko strumień zdarzeń ognia zgodny z `λ_s`. Zależność `λ_N` jest udokumentowana jako relacja analityczna z wykładu, ale nie jest osobnym procesem silnika; testowana jest formuła `P_hit`, podział intensywności i zużycie amunicji.
 
 ## 6. Proces niszczenia i reset
 
@@ -187,9 +187,11 @@ Scenariusz zawiera: wersję, nazwę, opis, mapę, teren, jednostki, katalog bron
 3. Wykrywanie nie zależy od typu środka obserwatora, tylko od powierzchni celu i odległości; zasięg wynika z maksymalnego zasięgu posiadanych środków.
 4. `pz(i,j)` jest uproszczoną macierzą typ środka × klasa celu (soft/armor/heavy), a nie pełną macierzą 5 × 5 typów jednostek.
 5. Moździerz jest traktowany jak środek wymagający LOS i zasięgu; nie modelujemy obszaru rażenia ani ognia pośredniego z wykładu (poza parametrem `kind=indirect`).
-6. Brak uzupełnień amunicji/MPS i brak ewakuacji; stany maleją w trakcie symulacji.
-7. Czas między strzałami jest wykładniczy z `lambda_s`; `λ_N` z wykładu jest relacją analityczną, nie osobnym procesem.
-8. Parametry domyślne są realistyczne, ale nie są danymi doktrynalnymi; są edytowalne w scenariuszu.
+6. `Pow(j)` jest przybliżone stałą powierzchnią `W × H`; nie używamy rzutu prostopadłego zależnego od kierunku (`heading_deg`) mimo `heading_deg` w modelu jednostki.
+7. Brak uzupełnień amunicji/MPS i brak ewakuacji; stany maleją w trakcie symulacji.
+8. Czas między strzałami jest wykładniczy z `lambda_s`; `λ_N` z wykładu jest relacją analityczną, nie osobnym procesem.
+9. Każdy środek walki ma własny maksymalny zasięg; ogień jest dozwolony tylko do celów w zasięgu **tego** środka, a intensywność dzielona jest przez liczbę celów w zasięgu tego środka. Wykrywanie może nastąpić z zasięgu dłuższego środka.
+10. Parametry domyślne są realistyczne, ale nie są danymi doktrynalnymi; są edytowalne w scenariuszu.
 
 ## 10. Mapowanie wymagań
 

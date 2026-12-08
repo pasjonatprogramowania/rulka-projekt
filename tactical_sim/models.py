@@ -250,7 +250,14 @@ class Scenario(BaseModel):
         ids = [unit.id for unit in self.units]
         if len(ids) != len(set(ids)):
             raise ValueError("identyfikatory jednostek muszą być unikalne")
+        occupied: dict[tuple[int, int], str] = {}
         for unit in self.units:
+            position = (unit.x, unit.y)
+            if position in occupied:
+                raise ValueError(
+                    f"jednostka {unit.id}: kwadrat ({unit.x}, {unit.y}) jest już zajęty przez {occupied[position]}"
+                )
+            occupied[position] = unit.id
             if not (0 <= unit.x < self.map.cols and 0 <= unit.y < self.map.rows):
                 raise ValueError(f"jednostka {unit.id}: położenie poza siatką")
             if self.terrain[unit.y * self.map.cols + unit.x] == "water":

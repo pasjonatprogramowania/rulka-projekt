@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from tactical_sim.engine import Simulation
+from tactical_sim.models import default_unit
 from tests.helpers import stationary_duel, two_unit_scenario
 
 
@@ -67,6 +68,22 @@ def test_ammo_is_consumed_and_units_can_destroy_each_other() -> None:
         unit["id"]: sum(item["ammo"] for item in unit["weapons"].values()) for unit in snapshot["units"]
     }
     assert any(end_ammo[uid] < start_ammo[uid] for uid in start_ammo)
+
+
+def test_weapon_range_is_enforced_per_weapon() -> None:
+    scenario = two_unit_scenario(distance_cells=10)
+    scenario.units = [
+        default_unit("w1", "Czołgi", "own", "czolgi", 1, 7),
+        default_unit("p1", "Cel", "enemy", "czolgi", 11, 7),
+    ]
+    scenario.model.mu_ref = 0.2
+    scenario.model.max_time_s = 180
+    sim = Simulation(scenario, seed=3)
+    sim.run_to_end()
+    shots = [event for event in sim.log if event.kind == "shot"]
+    assert shots
+    assert all(event.weapon != "km" for event in shots)
+    assert any(event.weapon == "armata" for event in shots)
 
 
 def test_zero_ammo_blocks_shooting_but_not_detection() -> None:

@@ -162,13 +162,29 @@ class Simulation:
         ]
         return max(ranges, default=0.0)
 
-    def _can_engage(self, unit: UnitState, target: UnitState) -> tuple[bool, float]:
+    def _visible_distance(self, unit: UnitState, target: UnitState) -> tuple[bool, float]:
         if unit.x == target.x and unit.y == target.y:
             return False, 0.0
         distance = self.grid.centre_distance_m((unit.x, unit.y), (target.x, target.y))
-        if distance > self.max_range_m(unit):
-            return False, distance
         return self.grid.has_los((unit.x, unit.y), (target.x, target.y)), distance
+
+    def _can_engage(self, unit: UnitState, target: UnitState) -> tuple[bool, float]:
+        visible, distance = self._visible_distance(unit, target)
+        if not visible:
+            return False, distance
+        return distance <= self.max_range_m(unit), distance
+
+    def _targets_in_weapon_range(self, unit: UnitState, wid: str) -> list[UnitState]:
+        weapon = self.scenario.weapons[wid]
+        targets: list[UnitState] = []
+        for target_id in sorted(unit.detected):
+            target = self.units.get(target_id)
+            if target is None or not target.alive:
+                continue
+            visible, distance = self._visible_distance(unit, target)
+            if visible and distance <= weapon.max_range_m:
+                targets.append(target)
+        return targets
 
     def detected_targets(self, unit_id: str) -> set[str]:
         unit = self.units[unit_id]
@@ -208,13 +224,15 @@ class Simulation:
                 )
 
     def _schedule_fire(self, unit: UnitState) -> None:
-        targets = [uid for uid in unit.detected if uid in self.units and self.units[uid].alive]
-        if not targets:
+        if not unit.detected:
             return
         for wid, weapon in self.scenario.weapons.items():
             count = unit.counts.get(wid, 0)
             ammo = unit.ammo.get(wid, 0)
             if count <= 0 or ammo <= 0:
+                continue
+            targets = self._targets_in_weapon_range(unit, wid)
+            if not targets:
                 continue
             token = unit.fire_tokens.get(wid, 0) + 1
             unit.fire_tokens[wid] = token
@@ -226,7 +244,7 @@ class Simulation:
             )
 
     def _schedule_next_fire(self, unit: UnitState, wid: str) -> None:
-        targets = [uid for uid in unit.detected if uid in self.units and self.units[uid].alive]
+        targets = self._targets_in_weapon_range(unit, wid)
         weapon = self.scenario.weapons[wid]
         count = unit.counts.get(wid, 0)
         ammo = unit.ammo.get(wid, 0)
@@ -401,12 +419,8 @@ class Simulation:
             return None
         if unit.ammo.get(wid, 0) <= 0 or unit.counts.get(wid, 0) <= 0:
             return None
-        targets = [
-            self.units[uid] for uid in sorted(unit.detected) if uid in self.units and self.units[uid].alive
-        ]
-        targets = [t for t in targets if self._can_engage(unit, t)[0]]
+        targets = self._targets_in_weapon_range(unit, wid)
         if not targets:
-            unit.detected.clear()
             return None
         target = self.rng.choice(targets)
         weapon = self.scenario.weapons[wid]
