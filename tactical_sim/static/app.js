@@ -935,6 +935,8 @@
 
 	function selectUnit(id) {
 		state.selectedUnitId = id;
+		deleteArmed = false;
+		$("#deleteUnit").textContent = "Usuń jednostkę";
 		renderUnits();
 		if (id) {
 			fillInspector(true);
@@ -994,6 +996,8 @@
 		}
 		api("/api/units/" + encodeURIComponent(unit.id), { method: "DELETE" })
 			.then(function (scenario) {
+				deleteArmed = false;
+				$("#deleteUnit").textContent = "Usuń jednostkę";
 				state.selectedUnitId = null;
 				applyScenario(scenario);
 				toast("Usunięto jednostkę.", "success");
