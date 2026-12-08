@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+from tactical_sim.terrain import Grid
+from tests.helpers import grid_scenario
+
+
+def make_grid(cols: int = 8, rows: int = 8) -> Grid:
+    return Grid.from_scenario(grid_scenario(cols, rows))
+
+
+def test_water_blocks_movement_but_not_los() -> None:
+    scenario = grid_scenario(4, 1)
+    scenario.terrain[1] = "water"
+    grid = Grid.from_scenario(scenario)
+    assert grid.passable(0, 0)
+    assert not grid.passable(1, 0)
+    assert grid.has_los((0, 0), (3, 0))
+
+
+def test_forest_blocks_los() -> None:
+    scenario = grid_scenario(4, 1)
+    scenario.terrain[1] = "forest"
+    grid = Grid.from_scenario(scenario)
+    assert not grid.has_los((0, 0), (3, 0))
+    assert grid.passable(1, 0)
+
+
+def test_los_includes_endpoints() -> None:
+    scenario = grid_scenario(3, 3)
+    scenario.terrain[0] = "forest"
+    grid = Grid.from_scenario(scenario)
+    assert not grid.has_los((0, 0), (2, 2))
+    assert not grid.has_los((2, 2), (0, 0))
+
+
+def test_a_star_avoids_water() -> None:
+    scenario = grid_scenario(5, 5)
+    for y in range(5):
+        if y != 2:
+            scenario.terrain[y * 5 + 2] = "water"
+    grid = Grid.from_scenario(scenario)
+    route = grid.a_star((0, 0), (4, 0))
+    assert route is not None
+    assert route[0] == (0, 0) and route[-1] == (4, 0)
+    assert all(grid.passable(x, y) for x, y in route)
+
+
+def test_a_star_prefers_open_over_forest_at_equal_length() -> None:
+    scenario = grid_scenario(4, 3)
+    for x in range(4):
+        scenario.terrain[x] = "forest"
+    grid = Grid.from_scenario(scenario)
+    route = grid.a_star((0, 0), (3, 0))
+    assert route is not None
+    assert route[-1] == (3, 0)
+    assert not any(grid.cell(x, y) == "forest" for x, y in route[1:-1])
+
+
+def test_a_star_returns_none_when_wall_blocks() -> None:
+    scenario = grid_scenario(5, 5)
+    for y in range(5):
+        scenario.terrain[y * 5 + 2] = "water"
+    grid = Grid.from_scenario(scenario)
+    assert grid.a_star((0, 0), (4, 0)) is None
+
+
+def test_diagonal_cannot_cut_water_corner() -> None:
+    scenario = grid_scenario(2, 2)
+    scenario.terrain[1] = "water"
+    scenario.terrain[2] = "water"
+    grid = Grid.from_scenario(scenario)
+    assert grid.a_star((0, 0), (1, 1)) is None
+
+
+def test_route_length_and_distance() -> None:
+    grid = make_grid()
+    assert grid.route_length_m([(0, 0), (1, 0), (1, 1)]) == 400
+    assert grid.centre_distance_m((0, 0), (3, 4)) == 1000
+
+
+def test_path_steps_are_adjacent() -> None:
+    grid = make_grid(10, 10)
+    route = grid.a_star((0, 0), (9, 9))
+    assert route is not None
+    for (x0, y0), (x1, y1) in zip(route, route[1:], strict=False):
+        assert max(abs(x1 - x0), abs(y1 - y0)) == 1

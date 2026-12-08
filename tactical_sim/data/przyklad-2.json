@@ -1,0 +1,512 @@
+{
+  "version": "1.0",
+  "name": "Bliskie starcie",
+  "description": "Zwarty scenariusz do szybkiego sprawdzenia wykrywania i wymiany ognia; jednostki rozmieszczone w odległości 600 m na terenie otwartym.",
+  "map": {
+    "lat0": 53.705,
+    "lon0": 21.9,
+    "cell_size_m": 200.0,
+    "cols": 16,
+    "rows": 12,
+    "osm_zoom": 13
+  },
+  "terrain": [
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "forest",
+    "forest",
+    "forest",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "forest",
+    "forest",
+    "forest",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "forest",
+    "forest",
+    "forest",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "forest",
+    "forest",
+    "forest",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "forest",
+    "forest",
+    "forest",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "forest",
+    "forest",
+    "forest",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+  ],
+  "units": [
+    {
+      "id": "w1",
+      "name": "1. kompania zmechanizowana",
+      "side": "own",
+      "echelon": "kompania",
+      "affiliation": "zmechanizowane",
+      "target_class": "armor",
+      "x": 6,
+      "y": 6,
+      "heading_deg": 0.0,
+      "width_m": 7.0,
+      "height_m": 3.2,
+      "weapons": {
+        "km": {
+          "count": 3,
+          "count_norm": 3,
+          "ammo": 600,
+          "ammo_norm": 600
+        },
+        "ag": {
+          "count": 1,
+          "count_norm": 1,
+          "ammo": 100,
+          "ammo_norm": 100
+        },
+        "ppk": {
+          "count": 2,
+          "count_norm": 2,
+          "ammo": 8,
+          "ammo_norm": 8
+        },
+        "armata": {
+          "count": 1,
+          "count_norm": 1,
+          "ammo": 30,
+          "ammo_norm": 40
+        },
+        "mozdzierz": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        }
+      },
+      "mps": {
+        "current": 280.0,
+        "norm": 350.0
+      },
+      "task": {
+        "type": "attack",
+        "target_x": 10,
+        "target_y": 6,
+        "start_s": 0.0
+      }
+    },
+    {
+      "id": "w2",
+      "name": "1. pluton czołgów",
+      "side": "own",
+      "echelon": "pluton",
+      "affiliation": "czolgi",
+      "target_class": "heavy",
+      "x": 6,
+      "y": 4,
+      "heading_deg": 0.0,
+      "width_m": 7.0,
+      "height_m": 3.5,
+      "weapons": {
+        "km": {
+          "count": 2,
+          "count_norm": 2,
+          "ammo": 400,
+          "ammo_norm": 400
+        },
+        "ag": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        },
+        "ppk": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        },
+        "armata": {
+          "count": 1,
+          "count_norm": 1,
+          "ammo": 40,
+          "ammo_norm": 40
+        },
+        "mozdzierz": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        }
+      },
+      "mps": {
+        "current": 360.0,
+        "norm": 450.0
+      },
+      "task": {
+        "type": "defense",
+        "target_x": 6,
+        "target_y": 5,
+        "start_s": 0.0
+      }
+    },
+    {
+      "id": "p1",
+      "name": "czołgi przeciwnika",
+      "side": "enemy",
+      "echelon": "pluton",
+      "affiliation": "czolgi",
+      "target_class": "heavy",
+      "x": 9,
+      "y": 6,
+      "heading_deg": 0.0,
+      "width_m": 7.0,
+      "height_m": 3.5,
+      "weapons": {
+        "km": {
+          "count": 2,
+          "count_norm": 2,
+          "ammo": 400,
+          "ammo_norm": 400
+        },
+        "ag": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        },
+        "ppk": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        },
+        "armata": {
+          "count": 1,
+          "count_norm": 1,
+          "ammo": 40,
+          "ammo_norm": 40
+        },
+        "mozdzierz": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        }
+      },
+      "mps": {
+        "current": 360.0,
+        "norm": 450.0
+      },
+      "task": {
+        "type": "defense",
+        "target_x": 8,
+        "target_y": 6,
+        "start_s": 0.0
+      }
+    },
+    {
+      "id": "p2",
+      "name": "piechota zmotoryzowana",
+      "side": "enemy",
+      "echelon": "pluton",
+      "affiliation": "piechota",
+      "target_class": "soft",
+      "x": 9,
+      "y": 4,
+      "heading_deg": 0.0,
+      "width_m": 12.0,
+      "height_m": 6.0,
+      "weapons": {
+        "km": {
+          "count": 9,
+          "count_norm": 9,
+          "ammo": 900,
+          "ammo_norm": 900
+        },
+        "ag": {
+          "count": 2,
+          "count_norm": 2,
+          "ammo": 200,
+          "ammo_norm": 200
+        },
+        "ppk": {
+          "count": 2,
+          "count_norm": 2,
+          "ammo": 8,
+          "ammo_norm": 8
+        },
+        "armata": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        },
+        "mozdzierz": {
+          "count": 0,
+          "count_norm": 0,
+          "ammo": 0,
+          "ammo_norm": 0
+        }
+      },
+      "mps": {
+        "current": 60.0,
+        "norm": 80.0
+      },
+      "task": {
+        "type": "attack",
+        "target_x": 7,
+        "target_y": 4,
+        "start_s": 0.0
+      }
+    }
+  ],
+  "weapons": {
+    "km": {
+      "id": "km",
+      "name": "Karabin maszynowy 7,62 mm",
+      "kind": "direct",
+      "max_range_m": 900.0,
+      "lambda_s": 1.2,
+      "sigma_s_m": 0.55,
+      "sigma_w_m": 0.45,
+      "pz": {
+        "soft": 0.18,
+        "armor": 0.01,
+        "heavy": 0.005
+      }
+    },
+    "ag": {
+      "id": "ag",
+      "name": "Granatnik automatyczny 30 mm",
+      "kind": "direct",
+      "max_range_m": 1700.0,
+      "lambda_s": 0.45,
+      "sigma_s_m": 0.85,
+      "sigma_w_m": 0.7,
+      "pz": {
+        "soft": 0.32,
+        "armor": 0.05,
+        "heavy": 0.02
+      }
+    },
+    "ppk": {
+      "id": "ppk",
+      "name": "Przeciwpancerny pocisk kierowany",
+      "kind": "direct",
+      "max_range_m": 2600.0,
+      "lambda_s": 0.06,
+      "sigma_s_m": 0.25,
+      "sigma_w_m": 0.25,
+      "pz": {
+        "soft": 0.08,
+        "armor": 0.68,
+        "heavy": 0.52
+      }
+    },
+    "armata": {
+      "id": "armata",
+      "name": "Armata czołgowa 125 mm",
+      "kind": "direct",
+      "max_range_m": 2200.0,
+      "lambda_s": 0.18,
+      "sigma_s_m": 0.35,
+      "sigma_w_m": 0.3,
+      "pz": {
+        "soft": 0.35,
+        "armor": 0.72,
+        "heavy": 0.6
+      }
+    },
+    "mozdzierz": {
+      "id": "mozdzierz",
+      "name": "Moździerz 82 mm",
+      "kind": "indirect",
+      "max_range_m": 4000.0,
+      "lambda_s": 0.25,
+      "sigma_s_m": 1.6,
+      "sigma_w_m": 1.4,
+      "pz": {
+        "soft": 0.4,
+        "armor": 0.08,
+        "heavy": 0.04
+      }
+    }
+  },
+  "model": {
+    "seed": 42,
+    "v0_kmh": 10.0,
+    "v_max_kmh": 50.0,
+    "v_min_kmh": 10.0,
+    "mu_ref": 0.02,
+    "r_ref_m": 1000.0,
+    "pow_ref_m2": 12.0,
+    "mps_per_km": 10.0,
+    "max_time_s": 7200.0
+  }
+}
