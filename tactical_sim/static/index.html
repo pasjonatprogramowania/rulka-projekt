@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+<h1 class="sr-only">Symulacja taktyczna: model walki</h1>
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.5L10 20z"/></symbol>
   <symbol id="i-forest" viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></symbol>
@@ -25,7 +26,7 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
-<div id="map" aria-label="Mapa taktyczna OSM"></div>
+<div id="map" role="main" aria-label="Mapa taktyczna OSM"></div>
 
 <header class="topbar">
   <div class="brand">
@@ -132,7 +133,7 @@
     </section>
     <section class="inspector-section">
       <h3>Materiały pędne i smary</h3>
-      <div class="inline-field"><input id="mpsCurrent" data-testid="mps-current" type="number" min="0" step="1"><span id="mpsNorm">/ 0</span><span class="unit">l</span></div>
+      <div class="inline-field"><input id="mpsCurrent" data-testid="mps-current" type="number" min="0" step="1" aria-label="MPS bieżące w litrach"><span id="mpsNorm">/ 0</span><span class="unit">l</span></div>
     </section>
     <section class="inspector-section">
       <h3>Zadanie taktyczne</h3>
