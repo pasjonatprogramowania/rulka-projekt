@@ -38,6 +38,56 @@ def test_los_includes_endpoints() -> None:
     assert not grid.has_los((2, 2), (0, 0))
 
 
+def _closed_supercover(a: Coord, b: Coord, size: int) -> set[Coord]:
+    """Dokładne domknięte superpokrycie: przecięcie odcinka z każdym kwadratem."""
+
+    x0, y0 = a
+    x1, y1 = b
+    dx = x1 - x0
+    dy = y1 - y0
+    cells: set[Coord] = set()
+    for cy in range(size):
+        for cx in range(size):
+            lo, hi = 0.0, 1.0
+            hit = True
+            for p_value, q_value in (
+                (-dx, x0 - (cx - 0.5)),
+                (dx, (cx + 0.5) - x0),
+                (-dy, y0 - (cy - 0.5)),
+                (dy, (cy + 0.5) - y0),
+            ):
+                if p_value == 0:
+                    if q_value < 0:
+                        hit = False
+                        break
+                else:
+                    t = q_value / p_value
+                    if p_value < 0:
+                        if t > hi:
+                            hit = False
+                            break
+                        lo = max(lo, t)
+                    else:
+                        if t < lo:
+                            hit = False
+                            break
+                        hi = min(hi, t)
+            if hit and lo <= hi + 1e-12:
+                cells.add((cx, cy))
+    return cells
+
+
+def test_los_matches_closed_supercover() -> None:
+    grid = make_grid(8, 8)
+    for x0 in range(8):
+        for y0 in range(8):
+            for x1 in range(8):
+                for y1 in range(8):
+                    assert set(grid.los_cells((x0, y0), (x1, y1))) == _closed_supercover(
+                        (x0, y0), (x1, y1), 8
+                    )
+
+
 def test_los_is_symmetric_for_all_pairs() -> None:
     grid = make_grid(8, 8)
     for x0 in range(8):

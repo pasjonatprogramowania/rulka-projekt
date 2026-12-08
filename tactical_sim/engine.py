@@ -253,7 +253,7 @@ class Simulation:
             return
         token = unit.fire_tokens.get(wid, 0) + 1
         unit.fire_tokens[wid] = token
-        rate = weapon.lambda_s * count / len(targets)
+        rate = split_rate(weapon.lambda_s * count, len(targets))
         self._push(
             self.rng.expovariate(rate), "fire", unit_id=unit.id, weapon=wid, token=token, epoch=self.epoch
         )

@@ -22,7 +22,7 @@ uv run python scripts/verify.py --fast
 ruff check: PASS
 ruff format --check: PASS
 mypy: PASS (9 plików)
-pytest unit: PASS (63 testów)
+pytest unit: PASS (64 testów)
 WYNIK: 4/4
 ```
 
@@ -31,7 +31,7 @@ uv run python scripts/verify.py --full
 ruff check: PASS
 ruff format --check: PASS
 mypy: PASS (9 plików)
-pytest unit: PASS (63 testów)
+pytest unit: PASS (64 testów)
 pytest e2e: PASS (5 testów, Chromium)
 WYNIK: 5/5
 ```
@@ -42,6 +42,7 @@ Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
 
 - **Runda 1 (de7e9ca):** 2 Important, 5 Nit. Ważne: (1) zasięg ognia nie był sprawdzany per środek walki, (2) brak ADR formatu JSON/XML/terenu. Naprawione w 52b89dd: zasięg per środek + podział po celach w zasięgu, ADR 0003, LOS supercover DDA z narożnikami, walidacja zajętości kwadratu, jawne założenie rzutu celu, usunięcie nieprawdziwej deklaracji o teście λ_N, odrzucanie pustego <weapons>.
 - **Runda 2 (52b89dd):** 1 Important + 2 Nit. Ważne: float-owy DDA gubił narożniki (LOS niesymetryczny). Naprawione: całkowitoliczbowe DDA (20 736/20 736 par zgodnych z dokładnym superpokryciem, 0 asymetrii), test symetrii, `split_rate` używany przez silnik, jawny brak uników jednostka-jednostka w DOMAIN_SPEC §9.10.
+- **Runda 3 (dd954b8):** 0 Important, 2 Nit. Naprawione: `split_rate` w obu ścieżkach ognia oraz test `los_cells` względem dokładnego domkniętego superpokrycia dla wszystkich par 8×8.
 
 ## Decyzje
 
