@@ -2,7 +2,7 @@
 
 Interaktywna aplikacja Python do zobrazowania sytuacji taktycznej i dyskretno-zdarzeniowej symulacji walki na sieci kwadratów 200 m, z podkładem OpenStreetMap, symbolami APP-6A i zapisem scenariusza w JSON/XML.
 
-![Przebieg symulacji](tests/e2e/artifacts/04-symulacja.png)
+![Mapa OSM w Warszawie pod siatką taktyczną](tests/e2e/artifacts/08-osm-online.png)
 
 ## Wymagania
 
@@ -40,7 +40,7 @@ $env:TACTICAL_TILES="offline"; uv run python -m tactical_sim
 | 3. JSON/XML | eksport/import z walidacją i bezstratnym round-tripem |
 | 4. symulacja | DES: A*, prędkość, wykrywanie, ogień, zniszczenia |
 | 5. wizualizacja | warstwa zdarzeń, dziennik, zegar, inspektor live |
-| 6. OSM i warstwy | 5 warstw z opacity + proxy kafli + fallback offline |
+| 6. OSM i warstwy | 5 warstw z opacity + OSM bezpośrednio + proxy/fallback offline |
 | 7. APP-6A | ramka strony, rodzaj wojsk, szczebel, etykieta (SVG) |
 | 8. działania | natarcie, obrona, marsz, rozmieszczenie |
 | 9. mysz | tryby kursora, malowanie, przesuwanie, rysowanie zadań |
@@ -59,7 +59,7 @@ $env:TACTICAL_TILES="offline"; uv run python -m tactical_sim
 
 W `tactical_sim/data/`:
 
-- `przyklad-1.json`, `przyklad-1.xml` — „Przełamanie pod Orzyszem”, 30×20, jezioro, pasy lasu, 8 jednostek.
+- `przyklad-1.json`, `przyklad-1.xml` — „Przełamanie na Bemowie”, 30×20, jezioro, pasy lasu, 8 jednostek; środek mapy 52,253497, 20,897119.
 - `przyklad-2.json`, `przyklad-2.xml` — „Bliskie starcie”, 16×12, szybki test wykrywania i ognia.
 
 Oba są dostępne w GUI z listy „Wczytaj przykład” i przez `GET /api/examples`. Generator: `uv run python scripts/make_examples.py`.
@@ -114,10 +114,11 @@ scripts/           verify.py, make_examples.py
 - FastAPI + Leaflet + WebSocket, cała matematyka w Pythonie: `docs/adr/0001-python-fastapi-leaflet.md`.
 - Silnik DES i reset przez epoki: `docs/adr/0002-des-engine-and-reset.md`.
 - Format JSON/XML, LOS i A*: `docs/adr/0003-scenario-format-and-terrain.md`.
+- OSM bezpośrednio w Leaflet + fallback: `docs/adr/0004-osm-direct-tiles.md`.
 - Interpretacja `D` jako długości trasy oraz inne założenia: `docs/DOMAIN_SPEC.md` §9.
 - Aplikacja jest lokalna, single-user, bez autoryzacji — nie wystawiać publicznie.
 - Brak uzupełnień amunicji/MPS, ewakuacji i obszarowego ognia pośredniego.
-- Kafle OSM są pobierane przez proxy z cache; bez sieci działa deterministyczny fallback.
+- Kafle OSM są pobierane bezpośrednio w przeglądarce; proxy i deterministyczny fallback działają bez sieci.
 
 ## Materiały źródłowe
 

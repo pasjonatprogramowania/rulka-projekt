@@ -108,6 +108,7 @@ Zrzuty z E2E w `tests/e2e/artifacts/`:
 - `05-reset.png` — reset do stanu początkowego.
 - `06-layout-1280.png` — audyt 1280×800, widoczny tryb i pełny pasek.
 - `07-layout-1920.png` — audyt 1920×1080, brak poziomego przewijania.
+- `08-osm-online.png` — rzeczywisty OSM pod siatką (Warszawa-Bemowo, tryb online).
 
 Poprawki po pierwszym audycie: przeniesienie pustego stanu z lewej kolumny (kolizja z panelem warstw), usunięcie tekstu z każdego kafla offline (powtarzalny szum), poprawa formatu czasu zdarzeń (sekundy), usunięcie etykiet tekstowych działań z mapy (nachodziły na jednostki; zostały znaki taktyczne i legenda), podniesienie minimalnego tekstu do 11 px i kontrastu `--dim`, dodanie odczytu współrzędnych. Detektor `/impeccable` po poprawkach: 0 znalezisk. Mapa pozostaje czysta; panele nie zasłaniają jej bez potrzeby.
 

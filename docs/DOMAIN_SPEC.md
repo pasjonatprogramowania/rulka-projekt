@@ -174,7 +174,7 @@ To jest wymóg modelu i regresja jest pokryta testem `test_movement_resets_destr
 | `max_time_s` | 7200 | limit czasu symulacji |
 | `cell_size_m` | 200 | bok kwadratu |
 | `cols × rows` | 30 × 20 | domyślna siatka |
-| `lat0, lon0` | 53,68; 21,85 | południowo-zachodni narożnik mapy (Orzysz) |
+| `lat0, lon0` | 52,2391; 20,8619 | południowo-zachodni narożnik domyślnej mapy 24×16; środek 52,253497, 20,897119 (Warszawa-Bemowo) |
 
 ## 8. Scenariusz i formaty
 
@@ -203,7 +203,7 @@ Scenariusz zawiera: wersję, nazwę, opis, mapę, teren, jednostki, katalog bron
 | 3. XML/JSON | `scenario_io.py`, walidacja, round-trip |
 | 4. symulacja | `engine.py` (DES) |
 | 5. wizualizacja | warstwa zdarzeń, dziennik, zegar |
-| 6. OSM i warstwy | proxy kafli + fallback SVG, 5 warstw z opacity |
+| 6. OSM i warstwy | OSM bezpośrednio w Leaflet + proxy/fallback SVG, 5 warstw z opacity |
 | 7. APP-6A | `symbolSvg` (ramka, rodzaj, szczebel, etykieta) |
 | 8. działania taktyczne | natarcie, obrona, marsz, rozmieszczenie |
 | 9. mysz | tryby kursora, malowanie, drag, rysowanie zadań |

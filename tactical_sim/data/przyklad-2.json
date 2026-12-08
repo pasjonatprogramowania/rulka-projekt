@@ -3,8 +3,8 @@
   "name": "Bliskie starcie",
   "description": "Zwarty scenariusz do szybkiego sprawdzenia wykrywania i wymiany ognia; jednostki rozmieszczone w odległości 600 m na terenie otwartym.",
   "map": {
-    "lat0": 53.705,
-    "lon0": 21.9,
+    "lat0": 52.2427177,
+    "lon0": 20.87364023,
     "cell_size_m": 200.0,
     "cols": 16,
     "rows": 12,

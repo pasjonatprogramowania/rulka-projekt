@@ -59,6 +59,8 @@
 		speed: 20,
 		ws: null,
 		wsReady: false,
+		offline: true,
+		tileFallback: false,
 		painting: false,
 		paintChanges: null,
 		renderToken: 0,
@@ -179,7 +181,7 @@
 			maxZoom: 19,
 			zoomSnap: 0.25,
 			wheelPxPerZoomLevel: 90,
-		}).setView([53.68, 21.85], 12);
+		}).setView([52.253497, 20.897119], 13);
 		map.attributionControl.setPrefix(false);
 		L.control.zoom({ position: "bottomright" }).addTo(map);
 		L.control
@@ -197,12 +199,17 @@
 		map.getPane("eventsPane").style.zIndex = 640;
 		map.getPane("eventsPane").style.pointerEvents = "none";
 
-		tileLayer = L.tileLayer("/api/tiles/{z}/{x}/{y}", {
+		var tileUrl = state.offline
+			? "/api/tiles/{z}/{x}/{y}"
+			: "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+		tileLayer = L.tileLayer(tileUrl, {
 			minZoom: 3,
 			maxZoom: 19,
 			attribution:
 				'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-		}).addTo(map);
+		});
+		if (!state.offline) tileLayer.on("tileerror", switchToFallbackTiles);
+		tileLayer.addTo(map);
 
 		layerGroups.grid = L.layerGroup().addTo(map);
 		layerGroups.tasks = L.layerGroup().addTo(map);
@@ -230,6 +237,21 @@
 			latLngToCell: latLngToCell,
 			api: api,
 		};
+	}
+
+	function switchToFallbackTiles() {
+		if (state.tileFallback || state.offline) return;
+		state.tileFallback = true;
+		var visible = state.layers.osm.visible;
+		if (visible) map.removeLayer(tileLayer);
+		tileLayer = L.tileLayer("/api/tiles/{z}/{x}/{y}", {
+			minZoom: 3,
+			maxZoom: 19,
+			attribution:
+				'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+		});
+		if (visible) tileLayer.addTo(map);
+		tileLayer.setOpacity(state.layers.osm.opacity);
 	}
 
 	function mapDx() {
@@ -1523,6 +1545,16 @@
 		});
 	}
 
+	function loadConfig() {
+		return api("/api/config")
+			.then(function (config) {
+				state.offline = !!config.offline;
+			})
+			.catch(function () {
+				state.offline = true;
+			});
+	}
+
 	function loadCatalog() {
 		return api("/api/catalog").then(function (catalog) {
 			state.catalog = catalog;
@@ -1542,9 +1574,12 @@
 
 	function init() {
 		bindUi();
-		initMap();
-		bindLayers();
-		loadCatalog()
+		loadConfig()
+			.then(function () {
+				initMap();
+				bindLayers();
+				return loadCatalog();
+			})
 			.then(function () {
 				return loadScenario();
 			})

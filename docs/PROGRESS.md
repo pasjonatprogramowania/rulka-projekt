@@ -50,8 +50,9 @@ Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
 - **2026-12-08 — silnik:** DES z kolejką priorytetową, epokami resetu i jednym `random.Random(seed)`. ADR 0002.
 - **2026-12-08 — prędkość:** `D` = długość trasy; `v=0` po zakończeniu. Źródło nie definiuje `D`; założenie w DOMAIN_SPEC §3.1 i §9.
 - **2026-12-08 — pz:** uproszczona macierz 5 typów × 3 klasy celu (soft/armor/heavy), edytowalna w scenariuszu.
-- **2026-12-08 - kafle:** proxy z cache i deterministyczny fallback SVG; testy E2E w trybie `TACTICAL_TILES=offline`.
+- **2026-12-08 - kafle:** OSM bezpośrednio w Leaflet; proxy z cache i deterministyczny fallback SVG offline; testy E2E w trybie `TACTICAL_TILES=offline`. ADR 0004.
 - **2026-12-08 - format i teren:** JSON/XML, LOS superpokryciem DDA, A* kosztem czasu; ADR 0003.
+- **2026-12-08 - OSM:** bezpośrednie kafle Leaflet online, proxy/fallback offline, współrzędne 52,253497, 20,897119; ADR 0004.
 
 ## Clean-room
 
@@ -76,6 +77,7 @@ Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
 - `tests/e2e/artifacts/05-reset.png`
 - `tests/e2e/artifacts/06-layout-1280.png`
 - `tests/e2e/artifacts/07-layout-1920.png`
+- `tests/e2e/artifacts/08-osm-online.png` (ręczny przebieg online z OSM)
 
 ## Następne kroki (poza zakresem)
 

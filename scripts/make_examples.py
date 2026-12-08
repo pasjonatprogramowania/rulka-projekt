@@ -57,12 +57,13 @@ def build_przyklad_1() -> Scenario:
     scenario = blank(
         30,
         20,
-        "Przełamanie pod Orzyszem",
+        "Przełamanie na Bemowie",
         "Scenariusz ćwiczebny: dwie kompanie zmechanizowane natarciem na przygotowaną obronę, "
         "z jeziorem i pasami lasu ograniczającymi widoczność.",
     )
-    scenario.map.lat0 = 53.68
-    scenario.map.lon0 = 21.85
+    # punkt referencyjny 52.253497, 20.897119 jest środkiem mapy 30x20
+    scenario.map.lat0 = 52.23553121
+    scenario.map.lon0 = 20.85309630
     set_ellipse(scenario, 5, 15, 3, 2, "water")
     set_rect(scenario, 8, 12, 9, 10, "forest")
     set_rect(scenario, 15, 18, 5, 6, "forest")
@@ -142,8 +143,9 @@ def build_przyklad_2() -> Scenario:
         "Zwarty scenariusz do szybkiego sprawdzenia wykrywania i wymiany ognia; jednostki "
         "rozmieszczone w odległości 600 m na terenie otwartym.",
     )
-    scenario.map.lat0 = 53.705
-    scenario.map.lon0 = 21.90
+    # punkt referencyjny 52.253497, 20.897119 jest środkiem mapy 16x12
+    scenario.map.lat0 = 52.24271770
+    scenario.map.lon0 = 20.87364023
     set_rect(scenario, 1, 3, 8, 10, "forest")
     set_rect(scenario, 12, 14, 1, 3, "forest")
     add_unit(

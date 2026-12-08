@@ -267,6 +267,10 @@ def create_app(scenario: Scenario | None = None) -> FastAPI:
     async def health() -> dict[str, str]:
         return {"status": "ok", "version": __version__}
 
+    @app.get("/api/config")
+    async def runtime_config() -> dict[str, bool]:
+        return {"offline": OFFLINE}
+
     @app.get("/api/scenario")
     async def get_scenario() -> dict[str, Any]:
         return ctx.scenario.model_dump(mode="json")

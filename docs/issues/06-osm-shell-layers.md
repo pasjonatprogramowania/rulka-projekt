@@ -18,7 +18,7 @@ Issue 01, 02, 03.
 
 ## Kryteria akceptacji
 
-- [x] OSM przez lokalne proxy + stabilny fallback offline (SVG).
+- [x] OSM bezpośrednio w Leaflet online + proxy/fallback offline (SVG).
 - [x] 5 warstw: OSM, siatka, jednostki, działania, zdarzenia; checkbox + opacity.
 - [x] Mapa z pan/zoom i współrzędnymi geograficznymi (odczyt kursora).
 - [x] Malowanie terenu myszą; natychmiastowa wizualizacja przejezdności.

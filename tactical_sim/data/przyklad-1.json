@@ -1,10 +1,10 @@
 {
   "version": "1.0",
-  "name": "Przełamanie pod Orzyszem",
+  "name": "Przełamanie na Bemowie",
   "description": "Scenariusz ćwiczebny: dwie kompanie zmechanizowane natarciem na przygotowaną obronę, z jeziorem i pasami lasu ograniczającymi widoczność.",
   "map": {
-    "lat0": 53.68,
-    "lon0": 21.85,
+    "lat0": 52.23553121,
+    "lon0": 20.8530963,
     "cell_size_m": 200.0,
     "cols": 30,
     "rows": 20,

@@ -157,8 +157,9 @@ class WeaponSlot(BaseModel):
 class MapConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    lat0: float = Field(default=53.68, ge=-85, le=85)
-    lon0: float = Field(default=21.85, ge=-180, le=180)
+    # Środek domyślnej mapy 24x16 to 52.253497, 20.897119 (Warszawa-Bemowo).
+    lat0: float = Field(default=52.23912446, ge=-85, le=85)
+    lon0: float = Field(default=20.86190084, ge=-180, le=180)
     cell_size_m: float = Field(default=200, ge=50, le=2000)
     cols: int = Field(default=30, ge=1, le=120)
     rows: int = Field(default=20, ge=1, le=120)
