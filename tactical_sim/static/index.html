@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symulacja taktyczna: model walki</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.5L10 20z"/></symbol>
+  <symbol id="i-forest" viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M3 8c3-3 6 3 9 0s6 3 9 0"/><path d="M3 13c3-3 6 3 9 0s6 3 9 0"/><path d="M3 18c3-3 6 3 9 0s6 3 9 0"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" stroke-dasharray="3 3"/></symbol>
+  <symbol id="i-own" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M12 9v6M9 12h6"/></symbol>
+  <symbol id="i-enemy" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M12 9v6M9 12h6"/><path d="M2 2l20 20" opacity=".35"/></symbol>
+  <symbol id="i-attack" viewBox="0 0 24 24"><path d="M3 18L18 6"/><path d="M12 6h6v6"/><path d="M3 12l6 6" opacity=".4"/></symbol>
+  <symbol id="i-defense" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M8 12h8" opacity=".45"/></symbol>
+  <symbol id="i-march" viewBox="0 0 24 24"><path d="M4 18c4-8 8 8 12 0" stroke-dasharray="3 3"/><path d="M16 6h4v4" /></symbol>
+  <symbol id="i-assembly" viewBox="0 0 24 24"><path d="M12 4l7 8-7 8-7-8z"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<div id="map" aria-label="Mapa taktyczna OSM"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v24M2 14h24" stroke-width="1.2"/><circle cx="14" cy="14" r="7" fill="none" stroke-width="1.2"/><circle cx="14" cy="14" r="1.8"/></svg>
+    <div class="brand-text"><strong>SYMULACJA TAKTYCZNA</strong><span>model walki · Rulka 2026</span></div>
+  </div>
+  <label class="scenario-name">
+    <span>Scenariusz</span>
+    <input id="scenarioName" data-testid="scenario-name" type="text" maxlength="120" autocomplete="off">
+  </label>
+  <div class="top-actions">
+    <select id="exampleSelect" data-testid="example-select" aria-label="Scenariusz przykładowy"></select>
+    <button id="loadExample" class="btn" data-testid="load-example" type="button">Wczytaj przykład</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button id="btnNew" class="btn btn-ghost" data-testid="btn-new" type="button">Nowy</button>
+    <button id="btnExportJson" class="btn btn-ghost" data-testid="export-json" type="button">Zapisz JSON</button>
+    <button id="btnExportXml" class="btn btn-ghost" data-testid="export-xml" type="button">Zapisz XML</button>
+    <label class="btn btn-ghost file-btn">Wczytaj plik<input id="fileImport" data-testid="file-import" type="file" accept=".json,.xml,application/json,application/xml"></label>
+  </div>
+</header>
+
+<nav class="toolrail" aria-label="Tryby pracy na mapie">
+  <button class="tool active" data-mode="select" data-testid="mode-select" type="button" title="Wybór i przesuwanie jednostek">
+    <svg><use href="#i-select"></use></svg><span>Wybierz</span>
+  </button>
+  <div class="tool-group">Teren</div>
+  <button class="tool" data-mode="forest" data-testid="mode-forest" type="button" title="Maluj las">
+    <svg><use href="#i-forest"></use></svg><span>Las</span>
+  </button>
+  <button class="tool" data-mode="water" data-testid="mode-water" type="button" title="Maluj wodę">
+    <svg><use href="#i-water"></use></svg><span>Woda</span>
+  </button>
+  <button class="tool" data-mode="open" data-testid="mode-open" type="button" title="Przywróć teren otwarty">
+    <svg><use href="#i-open"></use></svg><span>Otwarty</span>
+  </button>
+  <div class="tool-group">Jednostki</div>
+  <button class="tool" data-mode="add-own" data-testid="mode-add-own" type="button" title="Wstaw jednostkę własną">
+    <svg class="own"><use href="#i-own"></use></svg><span>Własna</span>
+  </button>
+  <button class="tool" data-mode="add-enemy" data-testid="mode-add-enemy" type="button" title="Wstaw jednostkę przeciwnika">
+    <svg class="enemy"><use href="#i-enemy"></use></svg><span>Przeciwnik</span>
+  </button>
+  <div class="tool-group">Zadania</div>
+  <button class="tool" data-mode="task-attack" data-testid="mode-attack" type="button" title="Rysuj natarcie">
+    <svg><use href="#i-attack"></use></svg><span>Natarcie</span>
+  </button>
+  <button class="tool" data-mode="task-defense" data-testid="mode-defense" type="button" title="Rysuj obronę">
+    <svg><use href="#i-defense"></use></svg><span>Obrona</span>
+  </button>
+  <button class="tool" data-mode="task-march" data-testid="mode-march" type="button" title="Rysuj marsz">
+    <svg><use href="#i-march"></use></svg><span>Marsz</span>
+  </button>
+  <button class="tool" data-mode="task-assembly" data-testid="mode-assembly" type="button" title="Rysuj rejon rozmieszczenia">
+    <svg><use href="#i-assembly"></use></svg><span title="Rysuj rejon rozmieszczenia">Rozmiesz.</span>
+  </button>
+  <div class="rail-sep" aria-hidden="true"></div>
+  <button id="toggleLayers" class="tool" data-testid="toggle-layers" type="button" title="Warstwy mapy">
+    <svg><use href="#i-layers"></use></svg><span>Warstwy</span>
+  </button>
+</nav>
+
+<aside id="layersPanel" class="panel layers" data-testid="layers-panel" hidden>
+  <div class="panel-head"><h2>Warstwy mapy</h2><button class="icon-btn" id="closeLayers" type="button" aria-label="Zamknij warstwy"><svg><use href="#i-close"></use></svg></button></div>
+  <div class="layer-row"><label><input type="checkbox" data-layer="osm" data-testid="layer-osm" checked><span>Podkład OSM</span></label><input type="range" min="20" max="100" value="100" data-opacity="osm" aria-label="Przejrzystość podkładu OSM"></div>
+  <div class="layer-row"><label><input type="checkbox" data-layer="grid" data-testid="layer-grid" checked><span>Sieć kwadratów</span></label><input type="range" min="20" max="100" value="85" data-opacity="grid" aria-label="Przejrzystość siatki"></div>
+  <div class="layer-row"><label><input type="checkbox" data-layer="units" data-testid="layer-units" checked><span>Jednostki APP-6A</span></label><input type="range" min="20" max="100" value="100" data-opacity="units" aria-label="Przejrzystość jednostek"></div>
+  <div class="layer-row"><label><input type="checkbox" data-layer="tasks" data-testid="layer-tasks" checked><span>Działania i trasy</span></label><input type="range" min="20" max="100" value="100" data-opacity="tasks" aria-label="Przejrzystość działań"></div>
+  <div class="layer-row"><label><input type="checkbox" data-layer="events" data-testid="layer-events" checked><span>Zdarzenia symulacji</span></label><input type="range" min="20" max="100" value="100" data-opacity="events" aria-label="Przejrzystość zdarzeń"></div>
+  <div class="legend">
+    <div class="legend-title">Legenda</div>
+    <div class="legend-row"><i class="sw-open"></i>Teren otwarty: pełna przejezdność</div>
+    <div class="legend-row"><i class="sw-forest"></i>Las: blokuje LOS, 0,25 v0</div>
+    <div class="legend-row"><i class="sw-water"></i>Woda: brak przemieszczania</div>
+    <div class="legend-row"><i class="sw-own"></i>Jednostka własna · <i class="sw-enemy"></i>przeciwnika</div>
+    <div class="legend-title legend-spaced">Działania</div>
+    <div class="legend-row">Grot: natarcie · łuk: obrona</div>
+    <div class="legend-row">Linia przerywana: marsz · okrąg: rozmieszczenie</div>
+  </div>
+  <button id="fitMap" class="btn btn-ghost wide" type="button">Dopasuj widok do scenariusza</button>
+</aside>
+
+<aside id="inspector" class="panel inspector" data-testid="inspector" hidden>
+  <div class="panel-head">
+    <div><div class="inspector-side" id="inspectorSide">Własne</div><h2 id="inspectorName">Jednostka</h2></div>
+    <button class="icon-btn" id="closeInspector" type="button" aria-label="Zamknij inspektor"><svg><use href="#i-close"></use></svg></button>
+  </div>
+  <div class="inspector-body">
+    <div class="field"><label for="unitName">Nazwa</label><input id="unitName" data-testid="unit-name" type="text" maxlength="80"></div>
+    <div class="field-grid">
+      <div class="field"><label for="unitSide">Strona</label><select id="unitSide" data-testid="unit-side"><option value="own">Własne</option><option value="enemy">Przeciwnik</option></select></div>
+      <div class="field"><label for="unitEchelon">Szczebel</label><select id="unitEchelon" data-testid="unit-echelon"></select></div>
+    </div>
+    <div class="field field-spaced"><label for="unitAffiliation">Rodzaj wojsk</label><select id="unitAffiliation" data-testid="unit-affiliation"></select></div>
+    <dl class="readouts">
+      <div><dt>Położenie</dt><dd id="unitPosition">–</dd></div>
+      <div><dt>Prędkość</dt><dd id="unitSpeed">–</dd></div>
+      <div><dt>Status</dt><dd id="unitStatus">–</dd></div>
+      <div><dt>MPS</dt><dd id="unitMpsReadout">–</dd></div>
+    </dl>
+    <section class="inspector-section">
+      <h3>Środki walki i amunicja</h3>
+      <div class="weapon-head"><span>Typ</span><span>Stan</span><span>Amunicja</span></div>
+      <div id="weaponRows"></div>
+    </section>
+    <section class="inspector-section">
+      <h3>Materiały pędne i smary</h3>
+      <div class="inline-field"><input id="mpsCurrent" data-testid="mps-current" type="number" min="0" step="1"><span id="mpsNorm">/ 0</span><span class="unit">l</span></div>
+    </section>
+    <section class="inspector-section">
+      <h3>Zadanie taktyczne</h3>
+      <div class="field-grid">
+        <div class="field"><label for="taskType">Rodzaj</label><select id="taskType" data-testid="task-type"></select></div>
+        <div class="field"><label for="taskStart">Start [s]</label><input id="taskStart" data-testid="task-start" type="number" min="0" step="10" value="0"></div>
+        <div class="field"><label for="taskTargetX">Cel X</label><input id="taskTargetX" data-testid="task-target-x" type="number" min="0" step="1"></div>
+        <div class="field"><label for="taskTargetY">Cel Y</label><input id="taskTargetY" data-testid="task-target-y" type="number" min="0" step="1"></div>
+      </div>
+      <div class="button-row">
+        <button id="applyTask" class="btn wide" data-testid="apply-task" type="button">Zastosuj zadanie</button>
+        <button id="drawTask" class="btn btn-ghost" data-testid="draw-task" type="button">Rysuj na mapie</button>
+      </div>
+      <button id="clearTask" class="link-btn" data-testid="clear-task" type="button">Usuń zadanie</button>
+    </section>
+    <button id="deleteUnit" class="btn btn-danger wide" data-testid="delete-unit" type="button">Usuń jednostkę</button>
+  </div>
+</aside>
+
+<div id="emptyState" class="panel empty-state" hidden>
+  <h2>Brak jednostek w scenariuszu</h2>
+  <p>Dodaj jednostkę własną lub przeciwnika, albo wczytaj gotowy scenariusz.</p>
+  <div class="button-row">
+    <button class="btn" id="emptyAdd" type="button">Dodaj jednostkę</button>
+    <button class="btn btn-ghost" id="emptyExample" type="button">Wczytaj przykład</button>
+  </div>
+</div>
+
+<section id="eventPanel" class="panel events" data-testid="event-panel">
+  <div class="panel-head compact">
+    <h2>Dziennik zdarzeń</h2>
+    <span class="event-count" id="eventCount">0</span>
+    <button class="icon-btn" id="toggleEvents" type="button" aria-label="Zwiń dziennik"><svg><use href="#i-close"></use></svg></button>
+  </div>
+  <ol id="eventLog" data-testid="event-log" aria-live="polite"></ol>
+</section>
+
+<footer class="simbar">
+  <div class="sim-clock">
+    <span class="clock" id="simClock" data-testid="sim-clock">00:00:00</span>
+    <span class="sim-state" id="simState" data-testid="sim-state">Gotowa</span>
+  </div>
+  <div class="sim-actions">
+    <button id="btnStart" class="btn btn-primary" data-testid="btn-start" type="button">Uruchom</button>
+    <button id="btnPause" class="btn" data-testid="btn-pause" type="button" disabled>Pauza</button>
+    <button id="btnStep" class="btn" data-testid="btn-step" type="button">Krok</button>
+    <button id="btnReset" class="btn btn-ghost" data-testid="btn-reset" type="button">Reset</button>
+    <label class="speed-label">Prędkość
+      <select id="simSpeed" data-testid="sim-speed">
+        <option value="1">1×</option>
+        <option value="2">2×</option>
+        <option value="5">5×</option>
+        <option value="20" selected>20×</option>
+      </select>
+    </label>
+  </div>
+  <span class="map-coords" id="mapCoords" data-testid="map-coords">–</span>
+  <div class="mode-hint" id="modeHint" data-testid="mode-hint">Tryb: Wybór</div>
+</footer>
+
+<div id="toast" class="toast" role="alert" hidden><span id="toastText"></span><button id="toastClose" class="icon-btn" type="button" aria-label="Zamknij komunikat"><svg><use href="#i-close"></use></svg></button></div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
