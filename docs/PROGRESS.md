@@ -1,0 +1,71 @@
+# PROGRESS — dziennik harnessu
+
+## Status backlogu
+
+| # | Issue | Status | Bramka |
+|---|---|---|---|
+| 01 | Bootstrap, DOMAIN_SPEC, ADR, harness | done | fast |
+| 02 | Terrain, LOS, A* | done | fast + E2E |
+| 03 | Units, equipment, JSON/XML | done | fast + E2E |
+| 04 | Movement, speed, MPS | done | fast |
+| 05 | DES, detection, destruction, reset | done | fast |
+| 06 | OSM shell, layers, terrain painting | done | E2E |
+| 07 | APP-6A, tactical graphics, editor | done | E2E |
+| 08 | JSON/XML GUI + examples | done | E2E |
+| 09 | Simulation visualization | done | E2E |
+| 10 | Hardening, audit, README | done | full |
+
+## Ostatnia bramka
+
+```
+uv run python scripts/verify.py --fast
+ruff check: PASS
+ruff format --check: PASS
+mypy: PASS (9 plików)
+pytest unit: PASS (56 testów)
+WYNIK: 4/4
+```
+
+```
+uv run python scripts/verify.py --full
+ruff check: PASS
+ruff format --check: PASS
+mypy: PASS (9 plików)
+pytest unit: PASS (56 testów)
+pytest e2e: PASS (5 testów, Chromium)
+WYNIK: 5/5
+```
+
+Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
+
+## Decyzje
+
+- **2026-12-08 — stack:** FastAPI + WebSocket + waniliowy Leaflet; Python jest jedynym źródłem logiki. ADR 0001.
+- **2026-12-08 — silnik:** DES z kolejką priorytetową, epokami resetu i jednym `random.Random(seed)`. ADR 0002.
+- **2026-12-08 — prędkość:** `D` = długość trasy; `v=0` po zakończeniu. Źródło nie definiuje `D`; założenie w DOMAIN_SPEC §3.1 i §9.
+- **2026-12-08 — pz:** uproszczona macierz 5 typów × 3 klasy celu (soft/armor/heavy), edytowalna w scenariuszu.
+- **2026-12-08 — kafle:** proxy z cache i deterministyczny fallback SVG; testy E2E w trybie `TACTICAL_TILES=offline`.
+
+## Znane ograniczenia
+
+- Single-user, brak autoryzacji; nie wystawiać poza localhost.
+- Brak uzupełnień amunicji/MPS, ewakuacji, obszarowego ognia pośredniego.
+- Moździerz ma LOS i zasięg, ale nie modeluje rozrzutu obszarowego z wykładu o ogniu pośrednim.
+- Dziennik UI jest ograniczony do 300 ostatnich zdarzeń; pełny log jest w snapshocie.
+
+## Dowody wizualne
+
+- `tests/e2e/artifacts/01-warstwy-teren.png`
+- `tests/e2e/artifacts/02-jednostki-zadanie.png`
+- `tests/e2e/artifacts/03-import-eksport.png`
+- `tests/e2e/artifacts/04-symulacja.png`
+- `tests/e2e/artifacts/05-reset.png`
+- `tests/e2e/artifacts/06-layout-1280.png`
+- `tests/e2e/artifacts/07-layout-1920.png`
+
+## Następne kroki (poza zakresem)
+
+- Uzupełnienia logistyczne i ewakuacja.
+- Obszarowy ogień pośredni i macierz pz 5 × 5.
+- Eksport wyników symulacji do CSV/PDF.
+- Wielu użytkowników i trwałe sesje.
