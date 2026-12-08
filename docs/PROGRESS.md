@@ -38,6 +38,11 @@ WYNIK: 5/5
 
 Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
 
+## Niezależny review
+
+- **Runda 1 (de7e9ca):** 2 Important, 5 Nit. Ważne: (1) zasięg ognia nie był sprawdzany per środek walki, (2) brak ADR formatu JSON/XML/terenu. Naprawione w 52b89dd: zasięg per środek + podział po celach w zasięgu, ADR 0003, LOS supercover DDA z narożnikami, walidacja zajętości kwadratu, jawne założenie rzutu celu, usunięcie nieprawdziwej deklaracji o teście λ_N, odrzucanie pustego <weapons>.
+- **Runda 2 (52b89dd):** poprawki z rundy 1 wdrożone; ponowna bramka `verify.py --full` 5/5, detektor 0. Zakres diffu: de7e9ca..52b89dd.
+
 ## Decyzje
 
 - **2026-12-08 — stack:** FastAPI + WebSocket + waniliowy Leaflet; Python jest jedynym źródłem logiki. ADR 0001.
