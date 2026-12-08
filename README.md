@@ -90,6 +90,15 @@ Bramka `--full` uruchamia prawdziwy proces Pythona i Chromium. Testy E2E sprawdz
 
 Zrzuty ekranu: `tests/e2e/artifacts/` (m.in. `01-warstwy-teren.png`, `02-jednostki-zadanie.png`, `04-symulacja.png`).
 
+## Audyty i dokumentacja wizualna
+
+- `DESIGN.md` — oficjalny format tokenów (frontmatter) + 8 sekcji systemu.
+- `.impeccable/design.json` — sidecar tokenów, cieni, motion i breakpointów.
+- `docs/audits/README.md` — indeks audytów i zrzutów.
+- `docs/audits/2026-12-08-ui-audit.md` — raport 15/20 Good, 0 P0/P1, 3 P2, 2 P3.
+- `docs/audits/runtime-audit.json` — 5 viewportów, 0 błędów konsoli/sieci, 0 nieetykietowanych pól, 0 clippingu na 1024+.
+- `docs/audits/detector.json` — detektor Impeccable: 0 znalezisk.
+
 ## Struktura
 
 ```

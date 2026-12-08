@@ -1,0 +1,114 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-12-08T13:00:00Z",
+	"title": "Design System: Symulacja taktyczna",
+	"extensions": {
+		"colorMeta": {
+			"accent": {
+				"role": "primary",
+				"displayName": "Amber operacyjny",
+				"canonical": "#FFB86B",
+				"tonalRamp": ["#2B2113", "#5A4426", "#FFB86B", "#FFC986"]
+			},
+			"own": {
+				"role": "secondary",
+				"displayName": "Błękit własny",
+				"canonical": "#4C8FD6",
+				"tonalRamp": ["#16324D", "#2E6FB2", "#4C8FD6", "#A9C9EC"]
+			},
+			"enemy": {
+				"role": "secondary",
+				"displayName": "Czerwień przeciwnika",
+				"canonical": "#C25B5B",
+				"tonalRamp": ["#3A1B1B", "#8A3C3C", "#C25B5B", "#E7AAAA"]
+			},
+			"ink": {
+				"role": "neutral",
+				"displayName": "Tusz",
+				"canonical": "#0B0B0D",
+				"tonalRamp": ["#0B0B0D", "#121216", "#1B1B20", "#2C2C34"]
+			}
+		},
+		"typographyMeta": {
+			"display": {
+				"displayName": "Display",
+				"purpose": "Zegar i nazwa jednostki."
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "Opis, dziennik, komunikaty."
+			},
+			"label": {
+				"displayName": "Label",
+				"purpose": "Etykiety pól, legenda, tryb."
+			},
+			"mono": {
+				"displayName": "Mono",
+				"purpose": "Czas, współrzędne, pomiary."
+			}
+		},
+		"shadows": {
+			"panel": "0 10px 28px rgba(0, 0, 0, 0.42)"
+		},
+		"motion": {
+			"fast": "140ms ease",
+			"state": "marker/line removal 900-1900ms",
+			"reducedMotion": "global disable"
+		},
+		"breakpoints": {
+			"desktop": "1024px",
+			"reference": "1280px",
+			"wide": "1920px",
+			"mobileRisk": "390px"
+		},
+		"components": {
+			"buttonPrimary": {
+				"backgroundColor": "{colors.accent}",
+				"textColor": "{colors.accent-ink}",
+				"height": "28px",
+				"rounded": "{rounded.sm}"
+			},
+			"toolActive": {
+				"backgroundColor": "{colors.accent-soft}",
+				"textColor": "{colors.accent}",
+				"width": "62px",
+				"height": "42px"
+			},
+			"panel": {
+				"backgroundColor": "{colors.surface}",
+				"border": "1px solid {colors.line}",
+				"rounded": "{rounded.md}",
+				"shadow": "{shadows.panel}"
+			},
+			"input": {
+				"backgroundColor": "{colors.ink}",
+				"textColor": "{colors.text}",
+				"border": "1px solid {colors.line}",
+				"height": "28px"
+			}
+		},
+		"map": {
+			"reference": "52.253497, 20.897119",
+			"projection": "Leaflet EPSG:3857",
+			"grid": "200 m",
+			"layers": ["OSM", "siatka", "APP-6A", "działania", "zdarzenia"]
+		},
+		"narrative": {
+			"northStar": "Sztabowa nakładka operacyjna",
+			"rules": [
+				"One Accent Rule",
+				"Side Is Not a Color Rule",
+				"Flat Map Rule",
+				"11 px Floor Rule"
+			],
+			"donts": [
+				"gradients",
+				"neon glow",
+				"KPI cards",
+				"emoji icons",
+				"second accent",
+				"map as dashboard background"
+			]
+		}
+	}
+}

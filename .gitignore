@@ -17,3 +17,4 @@ _extract_*.txt
 _conv/
 _slides/
 .tilecache/
+docs/audits/server.log

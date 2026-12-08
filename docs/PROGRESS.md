@@ -44,6 +44,14 @@ Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
 - **Runda 2 (52b89dd):** 1 Important + 2 Nit. Ważne: float-owy DDA gubił narożniki (LOS niesymetryczny). Naprawione: całkowitoliczbowe DDA (20 736/20 736 par zgodnych z dokładnym superpokryciem, 0 asymetrii), test symetrii, `split_rate` używany przez silnik, jawny brak uników jednostka-jednostka w DOMAIN_SPEC §9.10.
 - **Runda 3 (dd954b8):** 0 Important, 2 Nit. Naprawione: `split_rate` w obu ścieżkach ognia oraz test `los_cells` względem dokładnego domkniętego superpokrycia dla wszystkich par 8×8.
 
+## Design i audyt (2026-12-08)
+
+- `DESIGN.md` przepisany na oficjalny format DESIGN.md (frontmatter tokenów + 8 sekcji), sidecar `.impeccable/design.json`.
+- Detektor Impeccable: **0 znalezisk** po dodaniu pełnej palety do frontmattera.
+- `scripts/ui_audit.py`: 5 viewportów, 0 błędów konsoli/sieci, 0 nieetykietowanych pól, 0 zbyt małych celów, 0 clippingu na 1024/1280/1440/1920; 9 przyciętych kontrolek na 390 px (P2, desktop-first).
+- Ocena audytu: **15/20 Good**; P0 0, P1 0, P2 3, P3 2; raport `docs/audits/2026-12-08-ui-audit.md`.
+- AGENTS.md rozszerzony o pełny cykl pracy, role, bramki, ADR, design, review i push.
+
 ## Decyzje
 
 - **2026-12-08 — stack:** FastAPI + WebSocket + waniliowy Leaflet; Python jest jedynym źródłem logiki. ADR 0001.

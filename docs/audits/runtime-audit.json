@@ -1,0 +1,209 @@
+{
+  "generatedAt": "2026-12-08T14:19:05.912944+00:00",
+  "target": "desktop UI, TACTICAL_TILES=offline",
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "h1Count": 1,
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledControls": [],
+      "undersizedTargets": [],
+      "clippedTargets": [],
+      "horizontalOverflow": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "name": "1280x800"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "h1Count": 1,
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledControls": [],
+      "undersizedTargets": [],
+      "clippedTargets": [],
+      "horizontalOverflow": false,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "name": "1440x900"
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "h1Count": 1,
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledControls": [],
+      "undersizedTargets": [],
+      "clippedTargets": [],
+      "horizontalOverflow": false,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "name": "1920x1080"
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "h1Count": 1,
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledControls": [],
+      "undersizedTargets": [],
+      "clippedTargets": [],
+      "horizontalOverflow": false,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "name": "1024x768"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "h1Count": 1,
+      "landmarks": {
+        "header": 1,
+        "nav": 1,
+        "main": 1,
+        "footer": 1
+      },
+      "unlabeledControls": [],
+      "undersizedTargets": [],
+      "clippedTargets": [
+        {
+          "tag": "button",
+          "id": "loadExample",
+          "label": "Wczytaj przykład",
+          "width": 101,
+          "height": 28,
+          "left": 383,
+          "top": 9,
+          "right": 484,
+          "bottom": 37
+        },
+        {
+          "tag": "button",
+          "id": "btnNew",
+          "label": "Nowy",
+          "width": 43,
+          "height": 28,
+          "left": 501,
+          "top": 9,
+          "right": 543,
+          "bottom": 37
+        },
+        {
+          "tag": "button",
+          "id": "btnExportJson",
+          "label": "Zapisz JSON",
+          "width": 73,
+          "height": 28,
+          "left": 549,
+          "top": 9,
+          "right": 623,
+          "bottom": 37
+        },
+        {
+          "tag": "button",
+          "id": "btnExportXml",
+          "label": "Zapisz XML",
+          "width": 69,
+          "height": 28,
+          "left": 629,
+          "top": 9,
+          "right": 697,
+          "bottom": 37
+        },
+        {
+          "tag": "input",
+          "id": "fileImport",
+          "label": "",
+          "width": 69,
+          "height": 26,
+          "left": 704,
+          "top": 10,
+          "right": 773,
+          "bottom": 36
+        },
+        {
+          "tag": "button",
+          "id": "toggleEvents",
+          "label": "Zwiń dziennik",
+          "width": 24,
+          "height": 24,
+          "left": 377,
+          "top": 581,
+          "right": 401,
+          "bottom": 605
+        },
+        {
+          "tag": "button",
+          "id": "btnStep",
+          "label": "Krok",
+          "width": 45,
+          "height": 28,
+          "left": 346,
+          "top": 795,
+          "right": 392,
+          "bottom": 823
+        },
+        {
+          "tag": "button",
+          "id": "btnReset",
+          "label": "Reset",
+          "width": 47,
+          "height": 28,
+          "left": 397,
+          "top": 795,
+          "right": 443,
+          "bottom": 823
+        },
+        {
+          "tag": "select",
+          "id": "simSpeed",
+          "label": "1×\n2×\n5×\n20×",
+          "width": 52,
+          "height": 28,
+          "left": 516,
+          "top": 795,
+          "right": 568,
+          "bottom": 823
+        }
+      ],
+      "horizontalOverflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "name": "390x844"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "networkErrors": []
+}
