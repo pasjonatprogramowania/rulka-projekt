@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 .hypothesis/
 .impeccable/questions/
+.serena/
 *.egg-info/
 build/
 dist/

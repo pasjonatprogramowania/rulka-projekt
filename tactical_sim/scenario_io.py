@@ -18,7 +18,6 @@ from tactical_sim.models import (
     Unit,
     WeaponSlot,
     WeaponType,
-    default_weapon_catalog,
 )
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -160,7 +159,7 @@ def scenario_from_xml(text: str) -> Scenario:
                 pz=pz,  # type: ignore[arg-type]
             )
         if not weapons:
-            weapons = default_weapon_catalog()
+            raise ScenarioFormatError("Niepoprawny XML — <weapons> nie zawiera żadnego typu środka walki")
 
         units: list[Unit] = []
         units_element = root.find("units")

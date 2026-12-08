@@ -1,6 +1,11 @@
 from __future__ import annotations
 
-from tactical_sim.terrain import Grid
+import heapq
+import math
+
+import pytest
+
+from tactical_sim.terrain import Coord, Grid
 from tests.helpers import grid_scenario
 
 
@@ -76,6 +81,44 @@ def test_route_length_and_distance() -> None:
     grid = make_grid()
     assert grid.route_length_m([(0, 0), (1, 0), (1, 1)]) == 400
     assert grid.centre_distance_m((0, 0), (3, 4)) == 1000
+
+
+def _edge_cost(grid: Grid, a: Coord, b: Coord) -> float:
+    for nx, ny, cost in grid.neighbours(*a):
+        if (nx, ny) == b:
+            return cost
+    raise AssertionError("krawędź nie istnieje")
+
+
+def _dijkstra_cost(grid: Grid, start: Coord, goal: Coord) -> float:
+    best: dict[Coord, float] = {start: 0.0}
+    heap: list[tuple[float, Coord]] = [(0.0, start)]
+    while heap:
+        distance, current = heapq.heappop(heap)
+        if current == goal:
+            return distance
+        if distance > best.get(current, math.inf):
+            continue
+        for nx, ny, cost in grid.neighbours(*current):
+            neighbour = (nx, ny)
+            candidate = distance + cost
+            if candidate < best.get(neighbour, math.inf):
+                best[neighbour] = candidate
+                heapq.heappush(heap, (candidate, neighbour))
+    raise AssertionError("brak trasy")
+
+
+def test_a_star_cost_matches_dijkstra_optimum() -> None:
+    scenario = grid_scenario(12, 10)
+    for x, y in [(3, 2), (3, 3), (3, 4), (7, 6), (8, 6), (8, 7)]:
+        scenario.terrain[y * 12 + x] = "forest"
+    for x, y in [(5, 5), (6, 5), (5, 6)]:
+        scenario.terrain[y * 12 + x] = "water"
+    grid = Grid.from_scenario(scenario)
+    route = grid.a_star((0, 0), (11, 9))
+    assert route is not None
+    cost = sum(_edge_cost(grid, a, b) for a, b in zip(route, route[1:], strict=False))
+    assert cost == pytest.approx(_dijkstra_cost(grid, (0, 0), (11, 9)))
 
 
 def test_path_steps_are_adjacent() -> None:

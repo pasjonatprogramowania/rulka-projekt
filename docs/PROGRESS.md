@@ -22,7 +22,7 @@ uv run python scripts/verify.py --fast
 ruff check: PASS
 ruff format --check: PASS
 mypy: PASS (9 plików)
-pytest unit: PASS (56 testów)
+pytest unit: PASS (58 testów)
 WYNIK: 4/4
 ```
 
@@ -31,7 +31,7 @@ uv run python scripts/verify.py --full
 ruff check: PASS
 ruff format --check: PASS
 mypy: PASS (9 plików)
-pytest unit: PASS (56 testów)
+pytest unit: PASS (58 testów)
 pytest e2e: PASS (5 testów, Chromium)
 WYNIK: 5/5
 ```
@@ -45,6 +45,12 @@ Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
 - **2026-12-08 — prędkość:** `D` = długość trasy; `v=0` po zakończeniu. Źródło nie definiuje `D`; założenie w DOMAIN_SPEC §3.1 i §9.
 - **2026-12-08 — pz:** uproszczona macierz 5 typów × 3 klasy celu (soft/armor/heavy), edytowalna w scenariuszu.
 - **2026-12-08 — kafle:** proxy z cache i deterministyczny fallback SVG; testy E2E w trybie `TACTICAL_TILES=offline`.
+
+## Clean-room
+
+- Zbudowano wheel `dist/tactical_sim-0.1.0-py3-none-any.whl`.
+- Instalacja w osobnym venv (Python 3.12) z koła: `/api/health` 200, `/` 200, `/api/examples` zwraca oba przykłady.
+- Statyki Leaflet i pliki `data/*.json|xml` są w wheelu.
 
 ## Znane ograniczenia
 

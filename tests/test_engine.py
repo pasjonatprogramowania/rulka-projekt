@@ -69,6 +69,17 @@ def test_ammo_is_consumed_and_units_can_destroy_each_other() -> None:
     assert any(end_ammo[uid] < start_ammo[uid] for uid in start_ammo)
 
 
+def test_zero_ammo_blocks_shooting_but_not_detection() -> None:
+    scenario = stationary_duel()
+    for unit in scenario.units:
+        for slot in unit.weapons.values():
+            slot.ammo = 0
+    sim = Simulation(scenario, seed=13)
+    sim.run_to_end()
+    assert any(event.kind == "detect" for event in sim.log)
+    assert not any(event.kind == "shot" for event in sim.log)
+
+
 def test_no_mps_blocks_movement() -> None:
     scenario = two_unit_scenario()
     scenario.units = [scenario.units[0]]
