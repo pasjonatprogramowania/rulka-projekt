@@ -38,6 +38,23 @@ def test_los_includes_endpoints() -> None:
     assert not grid.has_los((2, 2), (0, 0))
 
 
+def test_los_is_symmetric_for_all_pairs() -> None:
+    grid = make_grid(8, 8)
+    for x0 in range(8):
+        for y0 in range(8):
+            for x1 in range(8):
+                for y1 in range(8):
+                    assert set(grid.los_cells((x0, y0), (x1, y1))) == set(grid.los_cells((x1, y1), (x0, y0)))
+
+
+def test_corner_forest_blocks_los_in_both_directions() -> None:
+    scenario = grid_scenario(12, 12)
+    scenario.terrain[3 * 12 + 1] = "forest"
+    grid = Grid.from_scenario(scenario)
+    assert not grid.has_los((0, 0), (1, 7))
+    assert not grid.has_los((1, 7), (0, 0))
+
+
 def test_corner_forest_blocks_diagonal_los() -> None:
     for forest in [(1, 0), (0, 1)]:
         scenario = grid_scenario(3, 3)

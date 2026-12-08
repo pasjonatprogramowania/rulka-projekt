@@ -191,7 +191,8 @@ Scenariusz zawiera: wersję, nazwę, opis, mapę, teren, jednostki, katalog bron
 7. Brak uzupełnień amunicji/MPS i brak ewakuacji; stany maleją w trakcie symulacji.
 8. Czas między strzałami jest wykładniczy z `lambda_s`; `λ_N` z wykładu jest relacją analityczną, nie osobnym procesem.
 9. Każdy środek walki ma własny maksymalny zasięg; ogień jest dozwolony tylko do celów w zasięgu **tego** środka, a intensywność dzielona jest przez liczbę celów w zasięgu tego środka. Wykrywanie może nastąpić z zasięgu dłuższego środka.
-10. Parametry domyślne są realistyczne, ale nie są danymi doktrynalnymi; są edytowalne w scenariuszu.
+10. Silnik nie wykonuje uników ani rezerwacji kwadratów w czasie ruchu; walidacja zajętości dotyczy autoringu scenariusza. Dwie jednostki mogą wspólnie zająć kwadrat (np. wspólny cel), ale taka para nie prowadzi ognia, bo odległość między nimi wynosi 0.
+11. Parametry domyślne są realistyczne, ale nie są danymi doktrynalnymi; są edytowalne w scenariuszu.
 
 ## 10. Mapowanie wymagań
 

@@ -13,6 +13,7 @@ from tactical_sim.combat import (
     hit_probability,
     kill_probability,
     sigma_at_range,
+    split_rate,
 )
 from tactical_sim.models import Scenario, TaskType, Unit
 from tactical_sim.movement import step_speed_kmh
@@ -236,7 +237,7 @@ class Simulation:
                 continue
             token = unit.fire_tokens.get(wid, 0) + 1
             unit.fire_tokens[wid] = token
-            rate = weapon.lambda_s * count / len(targets)
+            rate = split_rate(weapon.lambda_s * count, len(targets))
             if rate <= 0:
                 continue
             self._push(

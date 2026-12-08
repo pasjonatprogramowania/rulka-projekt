@@ -59,34 +59,44 @@ class Grid:
         return self.in_bounds(x, y) and self.cell(x, y) == "forest"
 
     def los_cells(self, start: Coord, goal: Coord) -> list[Coord]:
-        """Superpokrycie odcinka start-cel (DDA; dotknięte narożniki też należą)."""
+        """Superpokrycie odcinka start-cel (DDA na liczbach całkowitych)."""
 
         if start == goal:
             return [start]
-        x, y = start
-        dx = goal[0] - x
-        dy = goal[1] - y
+        x0, y0 = start
+        x1, y1 = goal
+        dx = x1 - x0
+        dy = y1 - y0
+        cells: list[Coord] = [start]
+        if dx == 0:
+            step = 1 if dy > 0 else -1
+            return [(x0, y) for y in range(y0, y1 + step, step)]
+        if dy == 0:
+            step = 1 if dx > 0 else -1
+            return [(x, y0) for x in range(x0, x1 + step, step)]
+
         step_x = 1 if dx > 0 else -1
         step_y = 1 if dy > 0 else -1
-        delta_x = 1.0 / abs(dx) if dx else math.inf
-        delta_y = 1.0 / abs(dy) if dy else math.inf
-        t_max_x = 0.5 * delta_x if dx else math.inf
-        t_max_y = 0.5 * delta_y if dy else math.inf
-        cells: list[Coord] = [start]
-        while (x, y) != goal:
-            if t_max_x < t_max_y:
+        abs_dx = abs(dx)
+        abs_dy = abs(dy)
+        x, y = x0, y0
+        ix = iy = 0
+        while (x, y) != (x1, y1):
+            left = (2 * ix + 1) * abs_dy
+            right = (2 * iy + 1) * abs_dx
+            if left < right:
                 x += step_x
-                t_max_x += delta_x
-            elif t_max_y < t_max_x:
+                ix += 1
+            elif right < left:
                 y += step_y
-                t_max_y += delta_y
+                iy += 1
             else:
-                # Odcinek przechodzi przez narożnik: oba kwadraty styku blokują LOS.
+                corner = ((x + step_x, y), (x, y + step_y), (x + step_x, y + step_y))
                 x += step_x
                 y += step_y
-                t_max_x += delta_x
-                t_max_y += delta_y
-                for candidate in ((x - step_x, y), (x, y - step_y), (x, y)):
+                ix += 1
+                iy += 1
+                for candidate in corner:
                     if self.in_bounds(*candidate) and candidate not in cells:
                         cells.append(candidate)
                 continue

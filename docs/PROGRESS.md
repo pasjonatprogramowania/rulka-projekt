@@ -22,7 +22,7 @@ uv run python scripts/verify.py --fast
 ruff check: PASS
 ruff format --check: PASS
 mypy: PASS (9 plików)
-pytest unit: PASS (61 testów)
+pytest unit: PASS (63 testów)
 WYNIK: 4/4
 ```
 
@@ -31,7 +31,7 @@ uv run python scripts/verify.py --full
 ruff check: PASS
 ruff format --check: PASS
 mypy: PASS (9 plików)
-pytest unit: PASS (61 testów)
+pytest unit: PASS (63 testów)
 pytest e2e: PASS (5 testów, Chromium)
 WYNIK: 5/5
 ```
@@ -41,7 +41,7 @@ Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
 ## Niezależny review
 
 - **Runda 1 (de7e9ca):** 2 Important, 5 Nit. Ważne: (1) zasięg ognia nie był sprawdzany per środek walki, (2) brak ADR formatu JSON/XML/terenu. Naprawione w 52b89dd: zasięg per środek + podział po celach w zasięgu, ADR 0003, LOS supercover DDA z narożnikami, walidacja zajętości kwadratu, jawne założenie rzutu celu, usunięcie nieprawdziwej deklaracji o teście λ_N, odrzucanie pustego <weapons>.
-- **Runda 2 (52b89dd):** poprawki z rundy 1 wdrożone; ponowna bramka `verify.py --full` 5/5, detektor 0. Zakres diffu: de7e9ca..52b89dd.
+- **Runda 2 (52b89dd):** 1 Important + 2 Nit. Ważne: float-owy DDA gubił narożniki (LOS niesymetryczny). Naprawione: całkowitoliczbowe DDA (20 736/20 736 par zgodnych z dokładnym superpokryciem, 0 asymetrii), test symetrii, `split_rate` używany przez silnik, jawny brak uników jednostka-jednostka w DOMAIN_SPEC §9.10.
 
 ## Decyzje
 
@@ -62,6 +62,7 @@ Detektor `/impeccable` na `index.html`, `style.css`, `app.js`: **0 znalezisk**.
 
 - Single-user, brak autoryzacji; nie wystawiać poza localhost.
 - Brak uzupełnień amunicji/MPS, ewakuacji, obszarowego ognia pośredniego.
+- Brak uników jednostka-jednostka w ruchu; dwie jednostki mogą wspólnie zająć kwadrat (np. wspólny cel), ale nie prowadzą wtedy ognia.
 - Moździerz ma LOS i zasięg, ale nie modeluje rozrzutu obszarowego z wykładu o ogniu pośrednim.
 - Dziennik UI jest ograniczony do 300 ostatnich zdarzeń; pełny log jest w snapshocie.
 
